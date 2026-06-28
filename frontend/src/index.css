@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@keyframes drift-short {
+  0% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  100% { transform: translateX(-10px); }
+}
+
+.animate-drift-short {
+  animation: drift-short 6s ease-in-out infinite;
+}

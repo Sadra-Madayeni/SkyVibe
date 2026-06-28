@@ -1,0 +1,26 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+/backend/db.sqlite3
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# Environment Variables (CRITICAL to ignore)
+.env
+*.env
+
+# Node / React
+node_modules/
+dist/
+build/
+.npm
+.eslintcache
+
+# OS generated files
+.DS_Store
+Thumbs.db

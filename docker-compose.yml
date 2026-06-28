@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: skyvibe_django
+    ports:
+      - "8000:8000"
+    # We mount the local backend folder to /app in the container
+    # This means when you edit Django code locally, it updates in the container instantly!
+    # volumes:
+      # - ./backend:/app
+    # We pass the local .env file securely into the container
+    env_file:
+      - ./backend/.env
+    # Wait for the backend to be ready before doing anything else
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/users/csrf/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: skyvibe_react
+    ports:
+      - "5173:80"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
